@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viaje México 2026 🇲🇽</title>
+    <style>
+        :root {
+            --primary: #006341;
+            --secondary: #CE1126;
+            --gold: #C8A84B;
+            --bg: #f5f7f5;
+            --card-bg: #ffffff;
+            --text: #2a2a2a;
+            --muted: #666;
+            --border: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 50px;
+            font-size: 16px;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: linear-gradient(135deg, #005235 0%, #006341 60%, #007a50 100%);
+            color: white;
+            text-align: center;
+            padding: 28px 20px 22px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 15px;
+            opacity: 0.88;
+        }
+
+        /* ── TABS ── */
+        .nav-tabs {
+            display: flex;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 18px 10px;
+            text-align: center;
+            background: none;
+            border: none;
+            border-bottom: 4px solid transparent;
+            font-size: 16px;
+            font-weight: 700;
+            color: #888;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 4px solid var(--primary);
+            background-color: rgba(0, 99, 65, 0.06);
+        }
+
+        /* ── CONTENT ── */
+        .tab-content {
+            display: none;
+            max-width: 680px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        .tab-content.active { display: block; }
+
+        .card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            font-size: 19px;
+            color: var(--primary);
+            margin-bottom: 18px;
+            border-left: 5px solid var(--secondary);
+            padding-left: 10px;
+        }
+
+        /* ── FORM ── */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 13px 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--text);
+            background: #fafafa;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 4px;
+        }
+
+        .btn-submit:hover { background-color: #004d32; }
+        .btn-submit:active { transform: scale(0.98); }
+        .btn-submit:disabled { background: #aaa; cursor: not-allowed; }
+
+        /* ── TOAST NOTIFICATION ── */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #1b5e20;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: transform 0.4s ease;
+            z-index: 999;
+        }
+        #toast.show { transform: translateX(-50%) translateY(0); }
+        #toast.error { background: #b71c1c; }
+
+        /* ── BALANCE TABLE ── */
+        .balance-note {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        th {
+            background-color: #f1f8f4;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #fafffe; }
+
+        .debt-positive { color: #2e7d32; font-weight: 700; }
+        .debt-negative { color: #c62828; font-weight: 700; }
+
+        /* ── GASTOS LIST ── */
+        #gastos-list { margin-top: 16px; }
+
+        .gasto-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 4px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        .gasto-item:last-child { border-bottom: none; }
+        .gasto-nombre { font-weight: 600; color: var(--text); }
+        .gasto-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+        .gasto-valor { font-weight: 700; color: var(--primary); white-space: nowrap; }
+
+        /* ── ITINERARY ── */
+        .day-block { margin-bottom: 28px; }
+
+        .day-title {
+            background: linear-gradient(90deg, #e8f5e9, #f1f8f4);
+            color: var(--primary);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 16px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .activity-card {
+            border-left: 3px solid var(--gold);
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            background: #fffdf5;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .activity-time {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .activity-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .link-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .link-input {
+            flex: 1;
+            padding: 7px 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .link-btn {
+            padding: 7px 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .link-btn:hover { background: #004d32; }
+
+        .saved-link {
+            display: inline-block;
+            font-size: 13px;
+            color: #1a73e8;
+            text-decoration: none;
+            margin-top: 5px;
+            word-break: break-all;
+        }
+        .saved-link:hover { text-decoration: underline; }
+
+        /* ── REFRESH BUTTON ── */
+        .btn-refresh {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+        }
+        .btn-refresh:hover { background: #e8f5e9; }
+        .spin { animation: spin 1s linear infinite; display: inline-block; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* ── LOADING ── */
+        .loading-text {
+            text-align: center;
+            color: var(--muted);
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Viaje México 2026 🇲🇽</h1>
+    <p>📅 27 de Junio al 02 de Julio &nbsp;|&nbsp; 👥 Sara, Ivan, Andrea, Juan, Camila</p>
+</header>
+
+<div class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab(event, 'gastos')">💰 Gastos</button>
+    <button class="tab-btn" onclick="openTab(event, 'itinerario')">🗺️ Itinerario</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PESTAÑA 1: GASTOS
+═══════════════════════════════════════════════ -->
+<div id="gastos" class="tab-content active">
+
+    <!-- Formulario -->
+    <div class="card">
+        <h2>Registrar un Gasto</h2>
+
+        <div class="form-group">
+            <label for="gasto_nombre">📝 Nombre del Gasto</label>
+            <input type="text" id="gasto_nombre" placeholder="Ej: Cena, Uber, Museo Frida Kahlo…">
+        </div>
+
+        <div class="form-group">
+            <label for="gasto_valor">💵 Valor</label>
+            <input type="number" id="gasto_valor" placeholder="Monto total" step="any" min="0">
+        </div>
+
+        <div class="form-group">
+            <label for="gasto_moneda">🏳️ Moneda</label>
+            <select id="gasto_moneda">
+                <option value="COP">🇨🇴 Peso Colombiano (COP)</option>
+                <option value="MXN">🇲🇽 Peso Mexicano (MXN)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="gasto_metodo">💳 Forma de Pago</label>
+            <select id="gasto_metodo">
+                <option value="Tarjeta">💳 Tarjeta</option>
+                <option value="Efectivo">💵 Efectivo</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="gasto_pagador">🙋 ¿Quién paga?</label>
+            <select id="gasto_pagador">
+                <option value="Sara">Sara</option>
+                <option value="Ivan">Ivan</option>
+                <option value="Andrea">Andrea</option>
+                <option value="Juan">Juan</option>
+                <option value="Camila">Camila</option>
+            </select>
+        </div>
+
+        <button class="btn-submit" id="btn-guardar" onclick="guardarGasto()">
+            ✅ Guardar Gasto
+        </button>
+    </div>
+
+    <!-- Balance del Grupo -->
+    <div class="card">
+        <h2>¿Cuánto debe cada uno?</h2>
+        <p class="balance-note">
+            Los gastos se dividen en partes iguales entre los 5. El <span style="color:#2e7d32;font-weight:700;">verde</span> significa que esa persona ha puesto más de lo que le toca (le deben), el <span style="color:#c62828;font-weight:700;">rojo</span> significa que debe plata al grupo.
+        </p>
+
+        <button class="btn-refresh" onclick="loadBalances(true)" id="btn-refresh">
+            🔄 Actualizar tabla
+        </button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>👤 Viajero</th>
+                    <th>Total Pagado</th>
+                    <th>Balance Neto</th>
+                </tr>
+            </thead>
+            <tbody id="balanceTableBody">
+                <tr><td colspan="3" class="loading-text">Cargando datos…</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Últimos Gastos Registrados -->
+    <div class="card">
+        <h2>Últimos Gastos Registrados</h2>
+        <div id="gastos-list">
+            <p class="loading-text">Cargando gastos…</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PESTAÑA 2: ITINERARIO
+═══════════════════════════════════════════════ -->
+<div id="itinerario" class="tab-content">
+    <div class="card">
+        <h2>Itinerario día a día</h2>
+
+        <!-- DÍA 1 -->
+        <div class="day-block">
+            <div class="day-title">✈️ Día 1 — Sábado 27 de Junio · Llegada</div>
+
+            <div class="activity-card">
+                <div class="activity-time">Mañana</div>
+                <div class="activity-name">🛬 Llegada al AIFA</div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Mañana</div>
+                <div class="activity-name">🏙️ Traslado a CDMX — Dejar equipajes en Luggage Keeper<br>
+                    <span style="font-size:13px;font-weight:400;color:#666;">📍 Río Guadalquivir 93-Int 2, Cuauhtémoc, 06500</span>
+                </div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Tarde</div>
+                <div class="activity-name">🏛️ Paseo Centro Histórico — Zócalo, Catedral Metropolitana, Templo Mayor, Palacio de Bellas Artes, Casa de los Azulejos, Barrio Chino</div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Tarde</div>
+                <div class="activity-name">🍽️ Almuerzo en el Centro Histórico</div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Noche</div>
+                <div class="activity-name">⚽ FIFA Fan Fest — Partido Colombia vs Portugal</div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Noche</div>
+                <div class="activity-name">🎺 Plaza Garibaldi y Mariachis</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-garibaldi" placeholder="Pega aquí un link o reserva…">
+                    <button class="link-btn" onclick="saveLink('link-garibaldi','saved-garibaldi')">Guardar</button>
+                </div>
+                <div id="saved-garibaldi"></div>
+            </div>
+        </div>
+
+        <!-- DÍA 2 -->
+        <div class="day-block">
+            <div class="day-title">🌿 Día 2 — Domingo 28 de Junio · Xochimilco</div>
+
+            <div class="activity-card">
+                <div class="activity-time">Mañana</div>
+                <div class="activity-name">🥐 Desayuno en Reforma o Roma Norte</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-desayuno" placeholder="Link reserva restaurante…">
+                    <button class="link-btn" onclick="saveLink('link-desayuno','saved-desayuno')">Guardar</button>
+                </div>
+                <div id="saved-desayuno"></div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Mañana / Tarde</div>
+                <div class="activity-name">🌺 Xochimilco — Paseo en Trajineras</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-xochimilco" placeholder="Link o confirmación del tour…">
+                    <button class="link-btn" onclick="saveLink('link-xochimilco','saved-xochimilco')">Guardar</button>
+                </div>
+                <div id="saved-xochimilco"></div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Noche</div>
+                <div class="activity-name">🍽️ Cena</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-cena-dom" placeholder="Link reserva restaurante…">
+                    <button class="link-btn" onclick="saveLink('link-cena-dom','saved-cena-dom')">Guardar</button>
+                </div>
+                <div id="saved-cena-dom"></div>
+            </div>
+        </div>
+
+        <!-- DÍA 3 -->
+        <div class="day-block">
+            <div class="day-title">🔺 Día 3 — Lunes 29 de Junio · Teotihuacán</div>
+
+            <div class="activity-card">
+                <div class="activity-time">Mañana</div>
+                <div class="activity-name">🎈 Tour en Globos y Zona Arqueológica de Teotihuacán</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-globos" placeholder="Link o PDF con tickets del tour…">
+                    <button class="link-btn" onclick="saveLink('link-globos','saved-globos')">Guardar</button>
+                </div>
+                <div id="saved-globos"></div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Noche</div>
+                <div class="activity-name">🚌 Turibús Nocturno</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-turibus" placeholder="Link o tickets Turibús…">
+                    <button class="link-btn" onclick="saveLink('link-turibus','saved-turibus')">Guardar</button>
+                </div>
+                <div id="saved-turibus"></div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Noche</div>
+                <div class="activity-name">🎺 Cena en la Plaza Garibaldi</div>
+            </div>
+        </div>
+
+        <!-- DÍA 4 -->
+        <div class="day-block">
+            <div class="day-title">🏰 Día 4 — Martes 30 de Junio · Chapultepec</div>
+
+            <div class="activity-card">
+                <div class="activity-time">Mañana</div>
+                <div class="activity-name">🏰 Castillo de Chapultepec</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-castillo" placeholder="Link o PDF entradas Castillo…">
+                    <button class="link-btn" onclick="saveLink('link-castillo','saved-castillo')">Guardar</button>
+                </div>
+                <div id="saved-castillo"></div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Tarde</div>
+                <div class="activity-name">🌲 Bosque de Chapultepec y Basílica</div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Tarde</div>
+                <div class="activity-name">🏺 Museo de Antropología</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-antro" placeholder="Link entradas o reserva…">
+                    <button class="link-btn" onclick="saveLink('link-antro','saved-antro')">Guardar</button>
+                </div>
+                <div id="saved-antro"></div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Noche</div>
+                <div class="activity-name">🥊 Lucha Libre en Arena México</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-lucha" placeholder="Link o PDF tickets Lucha Libre…">
+                    <button class="link-btn" onclick="saveLink('link-lucha','saved-lucha')">Guardar</button>
+                </div>
+                <div id="saved-lucha"></div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Noche</div>
+                <div class="activity-name">🍽️ Cena</div>
+            </div>
+        </div>
+
+        <!-- DÍA 5 -->
+        <div class="day-block">
+            <div class="day-title">⛪ Día 5 — Miércoles 01 de Julio · Puebla y Cholula</div>
+
+            <div class="activity-card">
+                <div class="activity-time">Todo el día</div>
+                <div class="activity-name">🚌 Tour: Puebla y Cholula</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-puebla" placeholder="Link o PDF del tour Puebla…">
+                    <button class="link-btn" onclick="saveLink('link-puebla','saved-puebla')">Guardar</button>
+                </div>
+                <div id="saved-puebla"></div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Noche</div>
+                <div class="activity-name">🍽️ Cena en Roma Norte o Reforma</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-cena-mie" placeholder="Link reserva restaurante…">
+                    <button class="link-btn" onclick="saveLink('link-cena-mie','saved-cena-mie')">Guardar</button>
+                </div>
+                <div id="saved-cena-mie"></div>
+            </div>
+        </div>
+
+        <!-- DÍA 6 -->
+        <div class="day-block">
+            <div class="day-title">🛍️ Día 6 — Jueves 02 de Julio · Regreso</div>
+
+            <div class="activity-card">
+                <div class="activity-time">Mañana</div>
+                <div class="activity-name">🛒 Mercado de la Ciudadela</div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Mañana</div>
+                <div class="activity-name">🎨 Compras de Artesanías</div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Tarde</div>
+                <div class="activity-name">🍽️ Almuerzo de Despedida</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-despedida" placeholder="Link reserva almuerzo final…">
+                    <button class="link-btn" onclick="saveLink('link-despedida','saved-despedida')">Guardar</button>
+                </div>
+                <div id="saved-despedida"></div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Tarde</div>
+                <div class="activity-name">🚗 Traslado al AIFA — Regreso</div>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-time">Noche</div>
+                <div class="activity-name">✈️ Vuelo de Regreso</div>
+                <div class="link-row">
+                    <input type="url" class="link-input" id="link-vuelta" placeholder="Link o PDF del vuelo de regreso…">
+                    <button class="link-btn" onclick="saveLink('link-vuelta','saved-vuelta')">Guardar</button>
+                </div>
+                <div id="saved-vuelta"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast"></div>
+
+<script>
+    // ─── CONFIG ───────────────────────────────────────────────
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzeVZQBb2mXkCjObGXn6s2zJH1A8-WKeT9_H8AOQ5KyNeq3_Ul5089h27qVucrFFdWWEw/exec";
+    const VIAJEROS   = ["Sara", "Ivan", "Andrea", "Juan", "Camila"];
+
+    // ─── TABS ─────────────────────────────────────────────────
+    function openTab(evt, tabName) {
+        document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabName).style.display = 'block';
+        evt.currentTarget.classList.add('active');
+    }
+
+    // ─── TOAST ────────────────────────────────────────────────
+    function showToast(msg, isError = false) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className = isError ? 'error show' : 'show';
+        setTimeout(() => t.className = isError ? 'error' : '', 3500);
+    }
+
+    // ─── GUARDAR GASTO ────────────────────────────────────────
+    function guardarGasto() {
+        const nombre  = document.getElementById('gasto_nombre').value.trim();
+        const valor   = parseFloat(document.getElementById('gasto_valor').value);
+        const moneda  = document.getElementById('gasto_moneda').value;
+        const metodo  = document.getElementById('gasto_metodo').value;
+        const pagador = document.getElementById('gasto_pagador').value;
+
+        if (!nombre || isNaN(valor) || valor <= 0) {
+            showToast('⚠️ Completa el nombre y el valor antes de guardar.', true);
+            return;
+        }
+
+        const btn = document.getElementById('btn-guardar');
+        btn.disabled = true;
+        btn.textContent = 'Guardando…';
+
+        const formData = { nombre, valor, moneda, metodo, pagador };
+
+        // Google Apps Script con no-cors (no podemos leer respuesta, es normal)
+        fetch(WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            cache: 'no-cache',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        })
+        .then(() => {
+            showToast('✅ ¡Gasto guardado con éxito!');
+            // Limpia el formulario
+            document.getElementById('gasto_nombre').value = '';
+            document.getElementById('gasto_valor').value  = '';
+            // Recarga balances y lista luego de un segundo
+            setTimeout(loadBalances, 1200);
+        })
+        .catch(err => {
+            showToast('❌ Error al guardar. Verifica tu conexión.', true);
+            console.error(err);
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.textContent = '✅ Guardar Gasto';
+        });
+    }
+
+    // ─── CARGAR BALANCES ──────────────────────────────────────
+    function loadBalances(manual = false) {
+        const btn = document.getElementById('btn-refresh');
+        if (manual) {
+            btn.innerHTML = '<span class="spin">🔄</span> Actualizando…';
+            btn.disabled = true;
+        }
+
+        fetch(WEB_APP_URL + '?t=' + Date.now())
+        .then(res => res.json())
+        .then(data => {
+            renderBalances(data.balances || data);
+            renderGastosList(data.gastos || []);
+        })
+        .catch(err => {
+            console.log("Error cargando balances:", err);
+            document.getElementById('balanceTableBody').innerHTML =
+                '<tr><td colspan="3" class="loading-text" style="color:#c62828;">No se pudieron cargar los datos. Toca "Actualizar".</td></tr>';
+        })
+        .finally(() => {
+            if (manual) {
+                btn.innerHTML = '🔄 Actualizar tabla';
+                btn.disabled = false;
+            }
+        });
+    }
+
+    function renderBalances(data) {
+        let totalGrupo = 0;
+        VIAJEROS.forEach(v => { totalGrupo += data[v] || 0; });
+        const cuota = totalGrupo / VIAJEROS.length;
+
+        let html = '';
+        VIAJEROS.forEach(v => {
+            const pagado  = data[v] || 0;
+            const balance = pagado - cuota;
+            const signo   = balance >= 0 ? '+' : '-';
+            const clase   = balance >= 0 ? 'debt-positive' : 'debt-negative';
+            const balStr  = `${signo} $${Math.abs(balance).toLocaleString('es-CO', {minimumFractionDigits:0})}`;
+            const pagStr  = `$${pagado.toLocaleString('es-CO', {minimumFractionDigits:0})}`;
+            html += `<tr>
+                <td><strong>${v}</strong></td>
+                <td>${pagStr}</td>
+                <td class="${clase}">${balStr}</td>
+            </tr>`;
+        });
+        document.getElementById('balanceTableBody').innerHTML = html;
+    }
+
+    function renderGastosList(gastos) {
+        const el = document.getElementById('gastos-list');
+        if (!gastos.length) {
+            el.innerHTML = '<p class="loading-text">Aún no hay gastos registrados.</p>';
+            return;
+        }
+        // Mostrar los últimos 10 gastos, del más reciente al más antiguo
+        const recientes = [...gastos].reverse().slice(0, 10);
+        el.innerHTML = recientes.map(g => `
+            <div class="gasto-item">
+                <div>
+                    <div class="gasto-nombre">${g.nombre}</div>
+                    <div class="gasto-meta">${g.pagador} · ${g.metodo} · ${g.moneda} · ${g.fecha}</div>
+                </div>
+                <div class="gasto-valor">$${parseFloat(g.valor).toLocaleString('es-CO')}</div>
+            </div>
+        `).join('');
+    }
+
+    // ─── GUARDAR LINKS ITINERARIO (localStorage) ──────────────
+    function saveLink(inputId, savedId) {
+        const val = document.getElementById(inputId).value.trim();
+        if (!val) { showToast('⚠️ Pega un link antes de guardar.', true); return; }
+        localStorage.setItem(inputId, val);
+        displayLink(inputId, savedId, val);
+        showToast('🔗 Link guardado.');
+    }
+
+    function displayLink(inputId, savedId, url) {
+        const el = document.getElementById(savedId);
+        if (!el || !url) return;
+        el.innerHTML = `<a class="saved-link" href="${url}" target="_blank" rel="noopener">🔗 ${url}</a>`;
+        document.getElementById(inputId).value = '';
+    }
+
+    function loadSavedLinks() {
+        const pairs = [
+            ['link-garibaldi','saved-garibaldi'],
+            ['link-desayuno','saved-desayuno'],
+            ['link-xochimilco','saved-xochimilco'],
+            ['link-cena-dom','saved-cena-dom'],
+            ['link-globos','saved-globos'],
+            ['link-turibus','saved-turibus'],
+            ['link-castillo','saved-castillo'],
+            ['link-antro','saved-antro'],
+            ['link-lucha','saved-lucha'],
+            ['link-puebla','saved-puebla'],
+            ['link-cena-mie','saved-cena-mie'],
+            ['link-despedida','saved-despedida'],
+            ['link-vuelta','saved-vuelta']
+        ];
+        pairs.forEach(([inputId, savedId]) => {
+            const val = localStorage.getItem(inputId);
+            if (val) displayLink(inputId, savedId, val);
+        });
+    }
+
+    // ─── INIT ─────────────────────────────────────────────────
+    window.onload = function() {
+        loadBalances();
+        loadSavedLinks();
+    };
+</script>
+</body>
+</html>
